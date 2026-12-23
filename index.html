@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Shala | School-theme cafe in Behrampura, Ahmedabad</title>
+<meta name="description" content="Sandwiches, waffles and cold coffee at Food Shala, Behrampura, Ahmedabad. Open daily 10 AM to 10 PM.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--card:#15120F;--gold:#FFB800;--cream:#F6EBD3;--mute:#B5AA96;--line:#3A2E22}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:16px/1.6 "DM Sans",sans-serif;padding-bottom:80px}
+h1,h2{font-family:Chewy,cursive;font-weight:400;line-height:1.05}
+h2{font-size:2.2rem;margin-bottom:18px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:auto;padding:0 18px}
+section{padding:48px 0;scroll-margin-top:60px}
+nav{position:sticky;top:0;z-index:5;background:#0B0D10ee;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+nav b{font:1.5rem Chewy,cursive;color:var(--gold)}
+nav a{margin-left:16px;font-size:.92rem}
+.hero{padding:36px 0 20px}
+.board{border:10px solid #5A3A20;border-radius:14px;background:radial-gradient(circle at 50% 0,#2b2117,#12100d 70%);padding:40px 20px;text-align:center;box-shadow:0 0 50px #FFB80033}
+h1{font-size:clamp(3.4rem,17vw,7rem);color:var(--gold);text-shadow:0 0 22px #FFB80077}
+.tag{font-size:1.15rem;max-width:30ch;margin:10px auto 16px}
+.rating{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:4px 14px;margin-bottom:22px}
+.rating span,.stars{color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;background:var(--gold);color:#17110a;font-weight:700;padding:13px 24px;border-radius:12px;transition:.2s}
+.btn.alt{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px #FFB80055}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px}
+.tabs button{font:700 .95rem "DM Sans",sans-serif;background:var(--card);color:var(--cream);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer;flex:none}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17110a}
+.menu{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:32px}
+.menu li{padding:14px 0;border-bottom:1px dashed var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.row span:last-child{color:var(--gold);white-space:nowrap}
+small{color:var(--mute);display:block}
+.note{margin-top:14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.review{background:var(--card);border-left:4px solid var(--gold);border-radius:8px;padding:18px}
+.visit{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+table{width:100%;border-collapse:collapse;margin:16px 0 22px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td+td{text-align:right}
+tr.today td{color:var(--gold);font-weight:700}
+footer{text-align:center;color:var(--mute);padding:20px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px #0009}
+.fade{opacity:0;transform:translateY(16px);transition:.6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Food Shala</b><div><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></div></div></nav>
+
+<header class="wrap hero">
+  <div class="board">
+    <h1>Food Shala</h1>
+    <p class="tag">The school where lunch break never ends. Sandwiches, waffles and cold coffee in Behrampura.</p>
+    <div class="rating"><span>★</span> <b>4.8</b> on Google (97 ratings)</div>
+    <div class="btns">
+      <a class="btn" href="#menu">View Menu</a>
+      <a class="btn alt wa-link" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="menu" class="fade">
+  <h2>Today’s menu</h2>
+  <div class="tabs" id="tabs"></div>
+  <ul class="menu" id="list"></ul>
+  <small class="note">Prices are indicative. Please confirm on WhatsApp before ordering.</small>
+</section>
+
+<section id="reviews" class="fade">
+  <h2>Report card from guests</h2>
+  <p style="margin-bottom:16px">A small, cosy, pocket-friendly cafe with a school-themed interior.</p>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div><b>Rabri sandwich</b><p>Guests rave about the Chocolate Rabri sandwich and the loaded three-layer sandwiches.</p></div>
+    <div class="review"><div class="stars">★★★★★</div><b>School vibes</b><p>The classroom-style interior makes it a favourite spot to chill with friends.</p></div>
+    <div class="review"><div class="stars">★★★★★</div><b>Waffles and value</b><p>Waffles and sandwich waffles win praise for taste at easy-on-the-pocket prices.</p></div>
+  </div>
+  <small class="note">Summaries of Google reviews.</small>
+</section>
+
+<section id="visit" class="fade">
+  <div class="visit">
+    <h2>Find your classroom</h2>
+    <p>Opp. City Chinese, near Navyug Society, Bhulabhai Park, Behrampura, Ahmedabad, Gujarat 380022</p>
+    <p><a href="tel:+918866688511">📞 +91 88666 88511</a></p>
+    <table id="hours"></table>
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/fh8RRuJchsUS4VuR7">Get Directions (Google Maps)</a>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr"></span> Food Shala, Ahmedabad</footer>
+
+<a class="wa wa-link" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9c0 3.5 3 6.5 6.500 6.500"/></svg>
+</a>
+
+<script>
+const PHONE="918866688511";
+const msg="Hi, I'd like to order / book a table at Food Shala";
+document.querySelectorAll(".wa-link").forEach(a=>a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`);
+
+const MENU={
+ Coffee:[["Classic Cold Coffee","Chilled, creamy and sweet",80],["Chocolate Cold Coffee","With chocolate drizzle",100],["Cold Coffee with Ice Cream","Topped with a vanilla scoop",120],["Hot Coffee","Frothy and fresh",40]],
+ Shakes:[["Oreo Shake","Thick cookie shake",110],["KitKat Shake","Crunchy chocolate",120],["Chocolate Shake","Rich and smooth",100],["Mango Shake","Fruity and thick",100]],
+ Snacks:[["Three-Layer Sandwich","A house favourite",150],["Tandoori Paneer Sandwich","Smoky paneer filling",140],["Ghughra Sandwich","Gujarati street-style",110],["Cheese Sandwich","Grilled and cheesy",100],["French Fries","Salted and crisp",80],["Sandwich Waffle","Savoury waffle sandwich",99]],
+ Desserts:[["Chocolate Rabri Sandwich","Sweet signature treat",130],["Chocolate Waffle","Warm, with chocolate sauce",120],["KitKat Waffle","Chocolate and wafer crunch",140],["Brownie with Ice Cream","Warm and cold together",130]]
+};
+const tabs=document.getElementById("tabs"),list=document.getElementById("list");
+function show(cat){
+  [...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===cat));
+  list.innerHTML=MENU[cat].map(([n,d,p])=>`<li><div class="row"><span>${n}</span><span>₹${p}</span></div><small>${d}</small></li>`).join("");
+}
+Object.keys(MENU).forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b);
+});
+show("Coffee");
+
+const today=new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"Asia/Kolkata"}).format(new Date());
+document.getElementById("hours").innerHTML=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+ .map(d=>`<tr class="${d===today?"today":""}"><td>${d}</td><td>10 AM – 10 PM</td></tr>`).join("");
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+const els=document.querySelectorAll(".fade");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
+  els.forEach(e=>io.observe(e));
+}else els.forEach(e=>e.classList.add("in"));
+</script>
+</body>
+</html>
